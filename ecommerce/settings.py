@@ -22,7 +22,7 @@ TEMPLATE_DIR = os.path.join(BASE_DIR,'templates')
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-rb!=z^0(it2i1#s6goukk=(7)qkufl(@_-&sg$%8e3!o%#yth%'
+SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-development-secret-key-replace-in-production')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -127,13 +127,16 @@ EMAIL_HOST = "smtp.gmail.com"
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'kunal24862486@gmail.com' 
-EMAIL_HOST_PASSWORD = 'gzrj inww ukkq akcl' 
-DOMAIN = "http://127.0.0.1:8000"
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '') 
+DOMAIN = os.environ.get('DOMAIN', 'http://127.0.0.1:8000')
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR , "media")
 
+RAZORPAY_API_KEY = os.environ.get('RAZORPAY_API_KEY', '')
+RAZORPAY_API_SECRET = os.environ.get('RAZORPAY_API_SECRET', '')
 
-
-RAZORPAY_API_KEY ="rzp_test_RV2kOoMrwQy7pP"
-RAZORPAY_API_SECRET="7JkXTPgtmlm1slU1mD8reDau"
-
+# Load local settings override if it exists (for local development)
+try:
+    from .local_settings import *
+except ImportError:
+    pass

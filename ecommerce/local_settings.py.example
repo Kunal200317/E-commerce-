@@ -1,0 +1,7 @@
+# Local configuration settings template
+# Rename this file to 'local_settings.py' and enter your actual keys.
+
+SECRET_KEY = 'your-django-secret-key-here'
+EMAIL_HOST_PASSWORD = 'your-gmail-app-password-here'
+RAZORPAY_API_KEY = 'your-razorpay-test-key-here'
+RAZORPAY_API_SECRET = 'your-razorpay-test-secret-here'
