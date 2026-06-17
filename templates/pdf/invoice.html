@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoice - Shopease</title>
+</head>
+<body bgcolor="#f6f9fc">
+    <table width="100%" border="0" cellpadding="20" cellspacing="0">
+        <tr>
+            <td align="center">
+                <table width="600" border="0" cellpadding="15" cellspacing="0" bgcolor="#ffffff">
+                    <!-- Header -->
+                    <tr>
+                        <td>
+                            <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td>
+                                        <h2>SHOPEASE</h2>
+                                        <font size="2" color="#777777">Premium Store</font>
+                                    </td>
+                                    <td align="right" valign="top">
+                                        <h3>INVOICE</h3>
+                                    </td>
+                                </tr>
+                            </table>
+                            <hr size="1" color="#e8e8e8">
+                        </td>
+                    </tr>
+                    
+                    <!-- Customer and Order details -->
+                    <tr>
+                        <td>
+                            <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td width="50%" valign="top">
+                                        <strong>Billed To:</strong><br>
+                                        {{ cart.user.first_name }} {{ cart.user.last_name }}<br>
+                                        {{ cart.user.email }}
+                                    </td>
+                                    <td width="50%" valign="top" align="right">
+                                        <strong>Order Details:</strong><br>
+                                        Order ID: {{ cart.razorpay_order_id }}<br>
+                                        Date: {{ cart.created_at|date:"d M Y" }}
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Items Table -->
+                    <tr>
+                        <td>
+                            <table width="100%" border="1" cellpadding="8" cellspacing="0" bgcolor="#ffffff" bordercolor="#e8e8e8">
+                                <tr bgcolor="#f4f7fa">
+                                    <th align="left">Product</th>
+                                    <th align="center">Quantity</th>
+                                    <th align="right">Price</th>
+                                    <th align="right">Total</th>
+                                </tr>
+                                {% for item in cart.cart_items.all %}
+                                <tr>
+                                    <td>
+                                        {{ item.product.product_name }}
+                                        {% if item.size_variant %}
+                                        <br><font size="1" color="#777777">Size: {{ item.size_variant.size_name }}</font>
+                                        {% endif %}
+                                    </td>
+                                    <td align="center">{{ item.quantity }}</td>
+                                    <td align="right">{{ item.get_product_price }}</td>
+                                    <td align="right">{{ item.get_total_price }}</td>
+                                </tr>
+                                {% endfor %}
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Totals -->
+                    <tr>
+                        <td align="right">
+                            <table width="60%" border="0" cellpadding="4" cellspacing="0">
+                                <tr>
+                                    <td align="left">Subtotal:</td>
+                                    <td align="right">{{ cart.get_cart_subtotal }}</td>
+                                </tr>
+                                {% if cart.coupon %}
+                                <tr>
+                                    <td align="left">Coupon Discount:</td>
+                                    <td align="right">-{{ cart.coupon.discount_price }}</td>
+                                </tr>
+                                {% endif %}
+                                <tr>
+                                    <td colspan="2"><hr size="1" color="#e8e8e8"></td>
+                                </tr>
+                                <tr>
+                                    <td align="left"><strong>Total Paid:</strong></td>
+                                    <td align="right"><strong>{{ cart.get_cart_total }}</strong></td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td align="center" bgcolor="#f4f7fa">
+                            <font size="2" color="#777777">
+                                Thank you for shopping with Shopease! If you have any questions, please contact support.
+                            </font>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
